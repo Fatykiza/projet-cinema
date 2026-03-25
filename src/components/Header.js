@@ -1,13 +1,16 @@
-function Header({query, dispatch}) {
+import { useMovies } from "./CinemaContext";
+
+function Header() {
+  const {query, dispatch} = useMovies ();
 
   function handleDetailMovie(e){
-     e.preventDefault();
+    //  e.preventDefault();
      dispatch({type : "setIsOpenDetail", payload : false})
      //setIsOpenDetail(false);
   }
 
   function handleQueryChange(e){
-    e.preventDefault();
+    // e.preventDefault();
     dispatch({type : "setQuery", payload: e.target.value})
   }
   return (

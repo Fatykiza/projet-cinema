@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import MovieElement from "./MovieElement";
 import Button from "./Button";
+import { useMovies } from "./CinemaContext";
 
-function OurMovieList({movieItem, dispatch,}) {
+function OurMovieList() {
+  const {movieItem, dispatch} = useMovies();
   const [ourMovie, setOurMovie] = useState([]);
 
   useEffect(function(){
-    if (Object.keys(movieItem).length !== 0 && ourMovie.every(movie =>movie.imdbID !== movieItem.imdbID))setOurMovie([...ourMovie, movieItem])
+    if (!movieItem || Object.keys(movieItem).length !== 0 && ourMovie.every(movie =>movie.imdbID !== movieItem.imdbID))setOurMovie([...ourMovie, movieItem])
   }, [movieItem])
 
   function handleDeleteMovie(index){

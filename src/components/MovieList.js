@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import MovieElement from "./MovieElement";
 import Button from "./Button";
+import { useMovies } from "./CinemaContext";
 
-function MovieList({query,movieItem,dispatch, KEY}) {
- 
+function MovieList() {
+  const {query,KEY,dispatch} = useMovies();
   const [movies, setMovies] = useState([]);
 
   useEffect(function(){
@@ -17,7 +18,7 @@ function MovieList({query,movieItem,dispatch, KEY}) {
 
   function handleAddMovie(index){
     const{Title,Poster,Year, imdbID, Type} = movies[index];
-    dispatch({type: "setMovieItem", payload : {...movieItem, Title,Poster,Year, imdbID, Type}})
+    dispatch({type: "setMovieItem", payload : {Title,Poster,Year, imdbID, Type}})
   }
   return (
     <ul className="list-movies">{movies?.map((movie, i) =>
