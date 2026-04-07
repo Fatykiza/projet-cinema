@@ -7,10 +7,10 @@ function MovieElement({movie, i}){
          <img
            src={movie.Poster} alt={movie.Title} />
         </div>
-        <div>
-          <h3 style={{margin : "0px"}}> {movie.Title} </h3>
-          <p> Year of release : {movie.Year}</p>
-          <p>Type : {movie.Type}</p>
+        <div className="movie-element">
+          <h3 style={{margin : "0px",fontSize : "14px"}}> {movie.Title} </h3>
+          <p style={{fontSize : "12px",marginTop : 0, marginBottom : 0}}> Year of release : {movie.Year}</p>
+          <p style={{fontSize : "12px", marginTop : 0}}>Type : {movie.Type} </p>
         </div>
     </>
   )

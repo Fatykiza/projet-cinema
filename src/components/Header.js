@@ -1,28 +1,60 @@
+import { useState } from "react";
 import { useMovies } from "./CinemaContext";
+import { NavLink,useNavigate } from "react-router-dom";
+import { FaSearch } from "react-icons/fa";
+
+
+const navLink = ["", "movieList", "ourMovieList", "detailMovie","rateMovie"];
+
 
 function Header() {
-  const {query, dispatch} = useMovies ();
-
-  function handleDetailMovie(e){
-    //  e.preventDefault();
-     dispatch({type : "setIsOpenDetail", payload : false})
-     //setIsOpenDetail(false);
+  const { query, dispatch } = useMovies();
+  const [index, setIndex] = useState(null);
+  const navigate = useNavigate();
+  function handleClicked(i) {
+    setIndex(i);
+  }
+  function handleQueryChange(e) {
+    dispatch({ type: "setQuery", payload: e.target.value });
   }
 
-  function handleQueryChange(e){
-    // e.preventDefault();
-    dispatch({type : "setQuery", payload: e.target.value})
+  function handleGoHome(e){
+      e.preventDefault();
+      navigate ("/");
   }
+
   return (
     <header className="container-header">
       <div>
-        <h1>
+        <button className="button-header" onClick={handleGoHome}>
           Movies challenge<span>🎬</span>
-        </h1>
+        </button>
       </div>
+      <nav className="navigation">
+        {navLink.map((link, i) => (
+          <NavLink
+            key={i}
+            to={`/${link}`}
+            className={`menuLink ${index === i ? "active" : ""}`}
+            onClick={() => handleClicked(i)}
+          >
+            {link === ""
+              ? "Home"
+              : link.charAt(0).toUpperCase() + link.slice(1)}
+          </NavLink>
+        ))}
+      </nav>
+
       <div className="search">
-        <label htmlFor="search">Search : </label>
-        <input id="search" placeholder="Type here to search a movie" type="text" value={query} onChange={handleQueryChange} onFocus = {handleDetailMovie}></input>
+        <input
+          id="search"
+          placeholder="Search..."
+          type="text"
+          value={query}
+          onChange={handleQueryChange}
+        
+        />
+        <FaSearch className="icons" />
       </div>
     </header>
   );

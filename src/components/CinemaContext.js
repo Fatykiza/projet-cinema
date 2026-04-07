@@ -9,9 +9,8 @@ const CinemaContext = createContext();
 
 const initialState = {
   query: "",
-  movieItem: {},
-  isOpenDetail: false,
-  detailTitle: "", 
+  selectMovie : null,
+  ourMovie : [],
 };
 
 function reducer(state, action) {
@@ -21,12 +20,14 @@ function reducer(state, action) {
         ...state,
         query: action.payload,
       };
-    case "setIsOpenDetail":
-      return { ...state, isOpenDetail: action.payload };
-    case "setDetailTitle":
-      return { ...state, detailTitle: action.payload };
-    case "setMovieItem":
-      return { ...state, movieItem: action.payload };
+      case "setOurMovie" :
+        return {...state, ourMovie : action.payload};
+      case "addMovie" :
+        return{...state ,ourMovie:[ ...state.ourMovie,action.payload]};
+      case "setSelectMovie" :
+        return{...state, selectMovie : action.payload};
+      case "rateMovie" :
+        return{...state, ourMovie : [state.ourMovie, action.payload.id, action.payload.note]}
     default:
       throw new Error("action inconnue");
   }
@@ -34,14 +35,13 @@ function reducer(state, action) {
 // ici il y a toute la logique reducer doivent etre partage et aussi le component gere les donnees global
 export default function CinemaProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { query, isOpenDetail, detailTitle, movieItem } = state;
+  const { query,selectMovie, ourMovie} = state;
 
   // ici on va creer une variable rendre les donnees accessible partout
   const value = {
     query,
-    isOpenDetail,
-    detailTitle,
-    movieItem,
+    selectMovie,
+    ourMovie,
     dispatch,
     KEY,
   };
