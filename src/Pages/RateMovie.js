@@ -26,7 +26,7 @@ function RateMovie() {
       return movie;
     });
     dispatch({ type: "setOurMovie", payload: updatedMovies });
-    alert("Les notes ont été enregistrées !");
+    alert("The ratings have been saved 🎉");
   }
 
   // Classement des films notés
@@ -35,34 +35,24 @@ function RateMovie() {
     .sort((a, b) => b.note - a.note);
 
   return (
-    <div className="rate-movie-page" style={{ padding: "20px" }}>
-      <h1>Rate your favorite movies!</h1>
+    <div className="p-[20px]">
+      <h1 className="text-white text-3xl mb-[20px]">Rate your favorite movies!</h1>
 
-      <div className="movies-to-rate" style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
+      <div className="flex flex-wrap gap-[20px]">
         {ourMovie.map(movie => (
-          <div
+          <div className="border-[1px] border-white text-gray-300 p-[10px] w-[200px] text-center h-[400px] rounded-[20px] mb-[10px]"
             key={movie.imdbID}
-            style={{
-              border: "1px solid #ccc",
-              borderRadius: "10px",
-              padding: "10px",
-              width: "200px",
-              textAlign: "center",
-              height : "400px",
-            }}
           >
-            {/* Photo du film */}
             <img
               src={movie.Poster || ""}
               alt={movie.Title}
-              style={{ width: "100%", height: "50%", borderRadius: "8px" }}
+              className="w-full h-[60%] rounded-[8px] mb-[10px]"
             />
 
-            {/* Titre du film */}
-            <h3 style={{ margin: "10px 0 0",fontSize: "15px" }}>{movie.Title}</h3>
+       
+            <h3 className="mt-10px mb-0 mx-0 text-15px">{movie.Title}</h3>
 
-            {/* Étoiles pour la note */}
-            <div style={{ display: "flex", justifyContent: "center", gap: "5px", marginTop: "0px", marginBottom: "0px" }}>
+            <div className="flex justify-center gap-5px mb-[15px] mt-[10px]">
               {Array.from({ length: 5 }, (_, i) => (
                 <SvgEtoile
                   key={i}
@@ -76,23 +66,23 @@ function RateMovie() {
             </div>
 
             {/* Note actuelle */}
-            <p style={{marginTop: 0}}>Note : {localRating[movie.imdbID] || 0}/5</p>
+            <p className="mt-0">Note : {localRating[movie.imdbID] || 0}/5</p>
           </div>
         ))}
       </div>
 
       <button
         onClick={handleSaveNote}
-        style={{ padding: "10px 15px", marginTop: "20px", border: "2px solid white" , color: "white", backgroundColor: "green"}}
+        className="py-[10px] px-[15px] mt-[20px] border-[2px] border-white tex-white bg-white/20 rounded-[10px] ml-[40px]"
       >
-        Enregistrer les notes
+        Save notes
       </button>
 
-      <h2 style={{ marginTop: "40px" }}>Classement des films :</h2>
+      <h2 className="mt-[20px] text-2xl">Movie Ranking</h2>
       <ul>
         {sortedMovies.map(movie => (
           <li key={movie.imdbID}>
-            {movie.Title} - {movie.note}/5
+            <span className="font-jetbrains">{movie.Title}</span> : {movie.note}/5
           </li>
         ))}
       </ul>

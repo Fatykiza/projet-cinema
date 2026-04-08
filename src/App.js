@@ -13,7 +13,7 @@ import CinemaProvider from "./components/CinemaContext";
 function AppContent() {
   
   return (
-    <div>
+    <div className="bg-black text-white font-poppins m-0 p-0 overflow-x-hidden min-h-screen">
       <Header /> 
       <Main>
         <Routes>

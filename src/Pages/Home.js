@@ -17,20 +17,20 @@ function Home() {
 
   const moviesDuplicate = [...movies, ...movies];
   return (
-    <div className="home">
-      <div className="movie-text">
-        <h1>Your Personal Movie Manager</h1>
-        <p>
+    <div className="flex gap-[10px] h-[88%] animate-fadeUp ">
+      <div className="text-white-500 mt-[170px] ml-[20px] ">
+        <h1 className= "text-[27px] font-semibold font-poppins">Your Personal Movie Manager</h1>
+        <p className = "text-[17px] text-gray-500 mb-[20px] font-normal w-[80%]">
           Discover movies, save your favorites, check details, and give your own
           ratings
         </p>
-        <button className="btn-home" onClick={handleGoMovie}>Get started</button>
+        <button className="border-2 border-white-500 bg-white/15 text-white-500 py-[10px] px-[15px]  text-[17px] rounded-[20px] cursor-pointer "  onClick={handleGoMovie}>Get started</button>
       </div>
-      <div className="images">
-        <div className="marquee">
-          <div className="marquee-content">
+      <div className="w-[25%] overflow-hidden mt-[130px] mr-[80px] ">
+        <div className="w-full relative overflow-hidden rounded-[30px]">
+          <div className="flex w-max animate-marquee ">
             {moviesDuplicate.map((img, index) => (
-              <img key={index} src={img} alt="movie" className="movie-img" />
+              <img key={index} src={img} alt="movie" className="w-[180px] h-[250px] object-cover flex-shrink-0" />
             ))}
           </div>
         </div>

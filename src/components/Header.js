@@ -24,18 +24,18 @@ function Header() {
   }
 
   return (
-    <header className="container-header">
+    <header className="flex h-[70px] justify-around items-center relative bg-[#FF0000]">
       <div>
-        <button className="button-header" onClick={handleGoHome}>
+        <button className="m-0 text-[20px] border-0 bg-transparent" onClick={handleGoHome}>
           Movies challenge<span>🎬</span>
         </button>
       </div>
-      <nav className="navigation">
+      <nav className="flex gap-[30px]">
         {navLink.map((link, i) => (
           <NavLink
             key={i}
             to={`/${link}`}
-            className={`menuLink ${index === i ? "active" : ""}`}
+            className={`text-white block no-underline font-poppins font-normal text-[15px] relative transition-colors duration-500 ease-linear text-center ${index === i ? "font-bold" : ""}`}
             onClick={() => handleClicked(i)}
           >
             {link === ""
@@ -45,16 +45,16 @@ function Header() {
         ))}
       </nav>
 
-      <div className="search">
+      <div className="text-[17px] relative inline-block">
         <input
           id="search"
           placeholder="Search..."
           type="text"
           value={query}
           onChange={handleQueryChange}
-        
+          className="bg-white pl-[30px] rounded-[10px] h-[25px] box-border text-[12px] text-black "
         />
-        <FaSearch className="icons" />
+        <FaSearch className="absolute left-[8px] top-[13px] pointer-events-none -translate-y-1/2 text-black text-[14px] font-light" />
       </div>
     </header>
   );

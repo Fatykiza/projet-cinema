@@ -38,19 +38,19 @@ function MovieList() {
     dispatch({ type: "addMovie", payload: movie });
   }
   return (
-    <>
-      <ul className="list-movies">
+    <div className="relative">
+      <ul className="grid grid-cols-6 grid-rows-auto justify-center mx-[20px] my-[20px] items-start gap-[10px]">
         {movies?.map((movie, i) => (
-          <li key={movie.imdbID} className="movie-card" onClick={() => setSelectMovie(movie)}>
+          <li key={movie.imdbID} className="cursor-pointer transition-all duration-250 ease-in-out" onClick={() => setSelectMovie(movie)}>
             <MovieElement movie={movie} i={i}  />
-            {/* <Button handleEvent={handleAddMovie} i={i}>Add</Button> */}
           </li>
         ))}
       </ul>
       {selectMovie && (
-        <button className = "btn-add" onClick={() => handleAddMovie(selectMovie)}>Add</button>
+        <button className = "absolute bottom-[120px] right-[280px] border-2 border-white bg-white/20 text-white py-[10px] px-[35px] text-[17px] rounded-[20px] cursor-pointer" 
+          onClick={() => handleAddMovie(selectMovie)}>Add</button>
       )}
-    </>
+    </div>
   );
 }
 export default MovieList;
