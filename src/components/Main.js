@@ -1,6 +1,6 @@
 function Main({children}){
     return(
-        <main className="movie-container">
+        <main className="flex justify-between">
             {children}
         </main>
     )

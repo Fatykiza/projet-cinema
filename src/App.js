@@ -1,42 +1,41 @@
-import Header from "./components/Header";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+ import Header from "./components/Header";
 import Main from "./components/Main";
-import MovieList from "./components/MovieList";
-import OurMovieList from "./components/OurMovieList";
-import DetailMovie from "./components/DetailMovie";
-import{useMovies} from "./components/CinemaContext"
+import Home from "./Pages/Home";
+import MovieList from "./Pages/MovieList";
+import OurMovieList from "./Pages/OurMovieList";
+import DetailMovie from "./Pages/DetailMovie";
+import RateMovie from "./Pages/RateMovie";
 import CinemaProvider from "./components/CinemaContext";
 
+
 // pour que App reste propre et lisible,difficile a lire
-function AppContent (){
-  // recupere les donnees du context 
-  const { isOpenDetail, detailTitle, KEY } = useMovies();
-  return(
-    <div>
-      <Header/>
-          <Main>
-        <OurMovieList
-        />
-        {isOpenDetail ? (
-          <DetailMovie KEY={KEY}
-          detailTitle={detailTitle} 
-        />
-        ) : (
-          <MovieList
-          />
-        )}
+function AppContent() {
+  
+  return (
+    <div className="bg-black text-white font-poppins m-0 p-0 overflow-x-hidden min-h-screen">
+      <Header /> 
+      <Main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/movieList" element={<MovieList  />} />
+          <Route path="/ourMovieList" element={<OurMovieList/>} />
+          <Route path="/detailMovie" element={<DetailMovie/>} />
+          <Route path="/rateMovie" element={<RateMovie />} />
+        </Routes>
       </Main>
     </div>
   );
 }
 
 function App() {
-
   return (
-    <CinemaProvider>
-      <AppContent/>
-    </CinemaProvider>
+    <BrowserRouter>
+      <CinemaProvider>
+        <AppContent />
+      </CinemaProvider>
+    </BrowserRouter>
   );
 }
-
 
 export default App;
